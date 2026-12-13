@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101719">
+  <meta name="description" content="Chart five procedural mazes with a lantern, recover diamond seals, and fill your atlas through the fog. An original canvas exploration game.">
+  <title>Gloam Cartographer — A lantern-lit expedition</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✧</span><div><p class="eyebrow">THE LOST ATLAS / FIELD EXPEDITION</p><h1>Gloam Cartographer</h1></div></div>
+      <div class="header-actions"><button id="mute" type="button" aria-pressed="false">Sound on <kbd>M</kbd></button><button id="pause" type="button">Pause <kbd>Esc</kbd></button></div>
+    </header>
+    <section class="metrics" aria-label="Expedition status">
+      <div><span class="label">CHAMBER</span><strong id="level">01 <small>/ 05</small></strong></div>
+      <div><span class="label">RUN TIME</span><strong id="timer">00:00</strong><span id="remaining" class="metric-note">120s remaining</span></div>
+      <div><span class="label">STEPS</span><strong id="steps">0</strong></div>
+      <div><span class="label">SEALS FOUND</span><strong id="keys">0 <small>/ 1</small></strong></div>
+      <div><span class="label">COMPLETED</span><strong id="completed">0</strong></div>
+    </section>
+    <div class="game-layout">
+      <section class="board-panel" aria-label="Maze">
+        <div class="panel-heading"><span><i class="live-dot"></i> <span id="chamber-name">The Quiet Threshold</span></span><span id="maze-size">13 × 13</span></div>
+        <div class="canvas-wrap">
+          <canvas id="maze" aria-label="Maze exploration game. Move with WASD or arrow keys.">Your browser needs HTML canvas to explore the maze.</canvas>
+          <div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title"><div class="overlay-card"><p id="overlay-kicker" class="eyebrow">A LIGHT IN THE UNKNOWN</p><h2 id="overlay-title">Every step<br>reveals a world.</h2><div id="overlay-body"><p>Find the seals. Follow the beacon. Leave a map behind.</p></div><div id="overlay-actions" class="overlay-actions"></div></div></div>
+        </div>
+        <div class="legend"><span><i class="legend-player"></i>You</span><span><i class="legend-key"></i>Seal</span><span><i class="legend-fuel"></i>Oil</span><span><i class="legend-trap"></i>Snare</span><span><i class="legend-exit"></i>Exit</span></div>
+      </section>
+      <aside class="field-notes">
+        <section class="map-panel"><div class="panel-heading"><span>EXPLORATION MAP</span><span id="explored">0%</span></div><canvas id="minimap" aria-label="Map of explored maze cells"></canvas><p class="map-caption">The unknown is inkless.<br>Your footsteps fill the atlas.</p></section>
+        <section class="lantern-panel"><div class="panel-heading"><span>LANTERN</span><span id="fuel">100%</span></div><div class="fuel-track"><div id="fuel-bar"></div></div><p id="lantern-note">A steady light. Five-cell sight.</p></section>
+        <section class="notes-panel"><p class="eyebrow">CARTOGRAPHER’S NOTES</p><h3>Trust your trail.</h3><p>Collect every diamond seal to unbind the cyan exit. Oil restores your lantern. Triangle snares steal time and light.</p><div class="control-note"><span><kbd>W</kbd><br><kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></span><span>or arrow keys<br>to move</span></div><p class="small-note">Esc / P to pause · M to mute<br>Five chambers. One way home.</p></section>
+        <div class="touch-controls" aria-label="Movement controls"><button data-dir="up" aria-label="Move up">↑</button><div><button data-dir="left" aria-label="Move left">←</button><button data-dir="down" aria-label="Move down">↓</button><button data-dir="right" aria-label="Move right">→</button></div></div>
+      </aside>
+    </div>
+    <footer><span>CHART THE DARK. CARRY THE LIGHT.</span><span>Procedural chambers · Every expedition is unique</span></footer>
+  </main>
+  <noscript><p class="noscript">Enable JavaScript to begin your expedition.</p></noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
